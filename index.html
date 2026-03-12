@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Es viernes 13 y me acordé de ti ❤️</title>
+    <style>
+        body {
+            /* Fondo inicial con degradado animado más vibrante */
+            background: linear-gradient(-45deg, #1a0005, #4d0019, #2b0f15, #000000);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+            transition: background 0.5s ease;
+        }
+
+        /* Clase para el fondo de imagen al iniciar la música */
+        body.playing-music {
+            background: url('https://images.genius.com/49a5fb7d56fc85ebe93abc974c2e11a5.640x640x1.jpg') no-repeat center center fixed !important;
+            background-size: cover !important;
+            animation: none; /* Detiene el degradado */
+        }
+
+        /* Animación del degradado de colores */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Estrellas de fondo AHORA CON MOVIMIENTO */
+        .stars {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.5;
+            z-index: 0;
+            animation: moveStars 40s linear infinite;
+        }
+
+        /* La imagen de fondo de Viernes 13 oculta las estrellas, pero al inicio se ven moviéndose */
+        body.playing-music .stars {
+            display: none; 
+        }
+
+        @keyframes moveStars {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-10%, -10%); }
+        }
+
+        .content {
+            z-index: 1; 
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Títulos Responsivos (se adaptan al tamaño de pantalla) */
+        h1 {
+            color: #ff007f; /* Rosa neón vibrante */
+            font-size: clamp(1.8rem, 6vw, 4rem); 
+            margin-bottom: 20px;
+            padding: 0 20px;
+            text-shadow: 2px 2px 5px #000000, 0 0 15px #ff007f;
+        }
+
+        /* Botón de inicio muy elegante */
+        #start-btn {
+            background: linear-gradient(45deg, #ff007f, #ff8fa3);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: clamp(1rem, 3vw, 1.5rem); 
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.6);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        #start-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(255, 0, 127, 0.9);
+        }
+
+        /* Contenedor del Karaoke */
+        #karaoke-container {
+            display: none;
+            font-size: clamp(1.8rem, 7vw, 4.5rem); 
+            font-weight: 900;
+            height: 200px;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+        }
+
+        /* EL TEXTO: Color súper llamativo con borde negro grueso */
+        #karaoke-text {
+            color: #ffea00; 
+            text-shadow: 
+                3px 3px 0 #000, 
+                -3px -3px 0 #000, 
+                3px -3px 0 #000, 
+                -3px 3px 0 #000,
+                0 0 25px #ffea00,
+                0 0 45px #ff5100; 
+            opacity: 0;
+            line-height: 1.2;
+        }
+
+        /* Animación suave y vibrante para la letra */
+        @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(30px) scale(0.8); color: #fff; text-shadow: 0 0 10px #000; }
+            40% { opacity: 1; transform: translateY(0) scale(1.1); color: #ffffff; text-shadow: 0 0 30px #ffea00, 3px 3px 5px #000; }
+            100% { opacity: 1; transform: translateY(0) scale(1); color: #ffea00; }
+        }
+
+        /* Pregunta Final */
+        #proposal {
+            display: none;
+            animation: fadeIn 2s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .btn-prop {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            padding: 12px 35px;
+            margin: 15px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+            box-shadow: 2px 2px 10px #000000;
+        }
+
+        #btn-yes {
+            background-color: #2dc653;
+            color: white;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        #btn-yes:hover { transform: scale(1.1); box-shadow: 0 0 20px #2dc653;}
+
+        #btn-no {
+            background-color: #d90429;
+            color: white;
+            position: relative; 
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        /* ESTILO PARA EL BOTÓN DE WHATSAPP */
+        .whatsapp-btn {
+            display: inline-block;
+            background-color: #25D366; /* Verde WhatsApp */
+            color: white;
+            text-decoration: none;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            padding: 15px 40px;
+            margin-top: 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.6);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(37, 211, 102, 0.9);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <audio id="audio" src="Viernes 13 - Marcos Menchaca.mp3"></audio>
+
+    <div class="content" id="intro">
+        <h1>Es viernes 13 y me acordé de ti ❤️</h1>
+        <button id="start-btn">Presiona aquí para escuchar</button>
+    </div>
+
+    <div class="content" id="karaoke-container">
+        <span id="karaoke-text"></span>
+    </div>
+
+    <div class="content" id="proposal">
+        <h1>Entonces... ¿Quieres ser mi novia? 🥰</h1>
+        <button class="btn-prop" id="btn-yes">¡Sí, acepto!</button>
+        <button class="btn-prop" id="btn-no">No</button>
+    </div>
+
+    <script>
+        const lyricsData = [
+            { time: 0.2, text: "Tú tienes todo lo que busco" },
+            { time: 3.0, text: "Conocerte para mí es todo un gusto" },
+            { time: 5.5, text: "Tienes algo en particular, algo que te hace más" },
+            { time: 9.0, text: "Algo que no entiendo, que no me para de enamorar" },
+            { time: 14.0, text: "Tú sabes bien quién eres, la que me mancha de labial" },
+            { time: 17.0, text: "La que se duerme sin despedir y sin avisar" },
+            { time: 20.0, text: "La que le encanta molestar y fregar" },
+            { time: 23.5, text: "La más bella del lugar" },
+            { time: 26.0, text: "Y me llevas lentamente a imaginar" },
+            { time: 32.5, text: "A una vida donde tú puedas estar" },
+            { time: 39.0, text: "Y me llevas lentamente a imaginar" },
+            { time: 46.0, text: "A una vida donde te pueda cuidar" },
+            { time: 50.0, text: "🎶 (Música...) 🎶" },
+            { time: 53.0, text: "Yo sé que te he dicho mil veces" },
+            { time: 54.5, text: "Que nadie te va a querer, como yo lo voy a hacer" },
+            { time: 57.5, text: "Que tú pones buena suerte en mi viernes 13" },
+            { time: 60.0, text: "Que tengo tu nombre tatuado en mi piel" },
+            { time: 62.0, text: "Que ya te extraño, aunque te haya visto ayer" },
+            { time: 64.0, text: "Sostente fuerte, yo siento lo mismo que tú sientes" },
+            { time: 67.0, text: "Miradas que no mienten, sonrisas que muestran dientes" },
+            { time: 69.5, text: "Contigo todo es más que suficiente" },
+            { time: 72.5, text: "No ocupo de alguien más, solo a ti presente" },
+            { time: 77.0, text: "Y me llevas lentamente a imaginar" },
+            { time: 83.5, text: "A una vida donde tú puedas estar" },
+            { time: 89.0, text: "Y me llevas lentamente a imaginar" },
+            { time: 94.0, text: "A una vida donde te pueda cuidar" },
+            { time: 101.0, text: "Porque si no es contigo, no es con nadie más" },
+            { time: 104.0, text: "Es algo que tú nunca, nunca entenderás" },
+            { time: 107.0, text: "Con alguien más, yo no me puedo conformar" },
+            { time: 109.0, text: "Sabiendo que alguien va a tomar mi lugar" },
+            { time: 111.0, text: "Nadie te verá, como yo te voy a ver" },
+            { time: 115.0, text: "Quiero cumplir las cosas que acordamos en hacer" },
+            { time: 118.0, text: "Y si la vida me da a escoger" },
+            { time: 120.0, text: "Te escojo a ti, otra vez" },
+            { time: 123.0, text: "🎶 (Música...) 🎶" },
+            { time: 145.0, text: "Y me llevas lentamente a imaginar" },
+            { time: 150.0, text: "A una vida donde tú puedas estar" },
+            { time: 160.0, text: "Y me llevas lentamente a imaginar" },
+            { time: 165.0, text: "A una vida donde te pueda cuidar" },
+            { time: 170.0, text: "" } // Propuesta final
+        ];
+        
+        const startBtn = document.getElementById('start-btn');
+        const introDiv = document.getElementById('intro');
+        const karaokeContainer = document.getElementById('karaoke-container');
+        const karaokeText = document.getElementById('karaoke-text');
+        const audio = document.getElementById('audio');
+        const proposalDiv = document.getElementById('proposal');
+        const btnNo = document.getElementById('btn-no');
+        const btnYes = document.getElementById('btn-yes');
+        const body = document.body; 
+
+        let currentLineIndex = -1;
+
+        startBtn.addEventListener('click', () => {
+            introDiv.style.display = 'none';
+            karaokeContainer.style.display = 'flex';
+            body.classList.add('playing-music');
+            
+            audio.play().catch(error => {
+                alert("⚠️ ¡Asegúrate de tener el archivo de música en la misma carpeta y con el nombre 'Viernes 13 - Marcos Menchaca.mp3' o no sonará nada!");
+                console.error("Error reproduciendo audio:", error);
+            });
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            const currentTime = audio.currentTime;
+            
+            let nextLineIndex = -1;
+            for (let i = 0; i < lyricsData.length; i++) {
+                if (currentTime >= lyricsData[i].time) {
+                    nextLineIndex = i;
+                } else {
+                    break;
+                }
+            }
+
+            if (nextLineIndex !== currentLineIndex && nextLineIndex !== -1) {
+                currentLineIndex = nextLineIndex;
+                
+                if (currentLineIndex < lyricsData.length - 1) {
+                    karaokeText.innerText = lyricsData[currentLineIndex].text;
+                    karaokeText.style.animation = 'none';
+                    karaokeText.offsetHeight; 
+                    karaokeText.style.animation = 'fadeSlideUp 0.8s ease forwards';
+                } else if (currentLineIndex === lyricsData.length - 1) {
+                    karaokeContainer.style.display = 'none';
+                    proposalDiv.style.display = 'block';
+                }
+            }
+        });
+
+        btnNo.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth) - (window.innerWidth/2) + 50;
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight) - (window.innerHeight/2) + 50;
+            btnNo.style.transform = `translate(${x}px, ${y}px)`;
+            btnNo.style.transition = 'transform 0.2s';
+        });
+
+        // AQUÍ SE AGREGA EL BOTÓN DE WHATSAPP AL DAR CLIC EN SÍ
+        btnYes.addEventListener('click', () => {
+            proposalDiv.innerHTML = `
+                <h1>¡Sabía que dirías que sí! Te quiero muchísimo ❤️</h1>
+                <br>
+                <a href="https://wa.me/59174464367" target="_blank" class="whatsapp-btn">saludame amorcito</a>
+            `;
+        });
+    </script>
+</body>
+</html>
